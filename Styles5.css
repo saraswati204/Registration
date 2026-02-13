@@ -12,7 +12,8 @@ body {
 
 h1 {
   background: linear-gradient(#0f2444);
-  width: 500px;
+  width: 90%;
+  max-width: 500px;
   text-align: center;
   margin: 20px auto;
   border-radius: 10px;
@@ -22,7 +23,8 @@ h1 {
 }
 
 form {
-  width: 500px;
+  width: 90%;
+  max-width: 500px;
   margin: 0px auto;
 }
 
@@ -66,17 +68,21 @@ input[type="tel"],
 input[type="email"],
 input[type="password"],
 input[type="date"],
-input[type="number"] {
+input[type="number"],
+select,
+textarea {
   width: 100%;
   background-color: #757fb9;
-  color: #ffffff;
+  color: #050505;
   font-weight: 600;
   border: 1px solid #959ed5;
 }
 
-input:focus {
+input:focus,
+select:focus,
+textarea:focus {
   background-color: antiquewhite;
-  border: 1.5px #8c8fa0;
+  border: 1.5px solid #8c8fa0;
   outline: none;
 }
 
@@ -94,15 +100,61 @@ input:focus {
   display: none;
 }
 
-input:focus + p {
+input:focus + .tooltip,
+select:focus + .tooltip,
+textarea:focus + .tooltip {
   display: block;
 }
 
+input[type="radio"] {
+  margin-right: 5px;
+  transition: 0.2s ease;
+}
+
+input[type="radio"] + label {
+  margin-right: 15px;
+}
+
 input[type="radio"]:checked {
-  height: 15px;
-  width: 15px;
+  transform: scale(1.3);
 }
 
 input[type="radio"]:checked + label {
-  color: rgb(232, 232, 240);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+input[type="submit"],
+input[type="reset"],
+button {
+  background-color: #69719f;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  margin-bottom: 30px;
+  box-shadow: 2px 5px 10px #2963b9;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+button:hover {
+  background-color: #8c8fa0;
+  transform: scale(1.05);
+  box-shadow: 2px -4px 10px #959ed5;
+}
+
+input,
+select,
+textarea {
+  transition: 0.3s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  box-shadow: 0 0 5px #8c8fa0;
 }
